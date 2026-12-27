@@ -1,21 +1,30 @@
 class Solution {
     public int[] topKFrequent(int[] nums, int k) {
-        Map<Integer, Integer> freqMap = new HashMap<>();
-        for(int num : nums) {
-            freqMap.put(num, freqMap.getOrDefault(num, 0) + 1);
+        Map<Integer, Integer> freq = new HashMap<>();
+        for(int num: nums) {
+            freq.put(num, freq.getOrDefault(num, 0) + 1);
         }
-        PriorityQueue<Integer> pq = new PriorityQueue<>(
-            (a,b) -> Integer.compare(freqMap.get(a), freqMap.get(b))
-        );
-        for(int num : freqMap.keySet()) {
-            pq.add(num);
-            if(pq.size() > k) {
-                pq.poll();
+        List<Integer>[] buckets = new List[nums.length + 1];
+        for(int num: freq.keySet()) {
+            int frequency = freq.get(num);
+            if(buckets[frequency] == null) {
+                buckets[frequency] = new ArrayList<>();
             }
+            buckets[frequency].add(num);
         }
         int[] result = new int[k];
-        for(int i = 0; i < k; i++) {
-            result[i] = pq.poll();
+        int index = 0;
+        for(int i = buckets.length - 1; i >= 0 && index < k; i--) {
+            if(buckets[i] != null) {
+                for(int num: buckets[i]) {
+                    result[index] = num;
+                    index++;
+
+                    if(index == k) {
+                        break;
+                    }
+                }
+            }
         }
         return result;
     }
