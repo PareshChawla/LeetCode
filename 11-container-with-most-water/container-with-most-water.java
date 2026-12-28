@@ -1,12 +1,20 @@
-import java.util.*;
-import java.util.concurrent.ThreadLocalRandom;
 class Solution {
-int maxArea(int[] heights) {
-int left = 0, right = heights.length - 1, best = 0;
-while (left < right) {
-best = Math.max(best, Math.min(heights[left], heights[right]) * (right-left));
-if (heights[left] <= heights[right]) left++; else right--;
-}
-return best;
-}
+    public int maxArea(int[] height) {
+        int n = height.length;
+        int left = 0;
+        int right = n - 1;
+        int maxArea = 0;
+        while(left < right) {
+            int width = right - left;
+            int minHeight = Math.min(height[left], height[right]);
+            maxArea = Math.max(maxArea, width * minHeight);
+
+            if(height[left] < height[right]) {
+                left++;
+            } else {
+                right--;
+            }
+        }
+        return maxArea;
+    }
 }
