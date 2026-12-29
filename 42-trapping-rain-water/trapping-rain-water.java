@@ -8,13 +8,13 @@ class Solution {
         int totalWater = 0;
         while(left < right) {
             if(height[left] < height[right]) {
+                left++;
                 leftMax = Math.max(leftMax, height[left]);
                 totalWater += leftMax - height[left];
-                left++;
             } else {
+                right--;
                 rightMax = Math.max(rightMax, height[right]);
                 totalWater += rightMax - height[right];
-                right--;
             }
         }
     return totalWater;
